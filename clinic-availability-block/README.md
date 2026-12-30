@@ -2,7 +2,7 @@
 
 A WordPress block that shows a clinic's open appointment times for the days ahead. The office sets its hours, breaks, closures and visit length in the editor. Patients see the next opening first and can filter by morning or afternoon.
 
-![Clinic Availability Block showing a week of appointment times](screenshot.webp)
+![Clinic Availability Block showing a week of appointment times](https://brettwarnebold.com/wp-content/uploads/2026/12/Clinic-Availability-Block-Lab-Project-By-Brett-Warnebold.webp)
 
 - [View the demo](https://art3miscoding.github.io/daily-builds/clinic-availability-block/demo/)
 - Built with PHP, JavaScript and CSS, with no build step

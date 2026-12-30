@@ -7,6 +7,7 @@
     "type": "WordPress Block",
     "summary": "Open clinic appointment times worked out from office hours, breaks, closures and bookings, and kept fresh on cached pages.",
     "stack": ["WordPress", "PHP", "JavaScript", "REST API", "Accessibility"],
+    "image": "https://brettwarnebold.com/wp-content/uploads/2026/12/Clinic-Availability-Block-Lab-Project-By-Brett-Warnebold.webp",
     "ai": false
   }
 ]
