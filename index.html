@@ -20,7 +20,7 @@ img { display: block; width: 100%; height: auto; border-radius: 8px; }
 h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
 li p { margin: .5rem 0; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
-@media (min-width: 48rem) { li { grid-template-columns: 5fr 7fr; align-items: center; } }
+@media (min-width: 48rem) { li:not(.no-image) { grid-template-columns: 5fr 7fr; align-items: center; } }
 </style>
 </head>
 <body>
@@ -41,7 +41,7 @@ fetch( 'projects.json' ).then( ( r ) => r.json() ).then( ( builds ) => {
 		if ( build.demo !== false ) links.append( make( 'a', { href: demo, textContent: 'View demo', ariaLabel: `View demo of ${ build.name }` } ) );
 		links.append( make( 'a', { href: code, textContent: 'View code', ariaLabel: `View code for ${ build.name }` } ) );
 		document.getElementById( 'builds' ).append( make( 'li', {},
-			make( 'a', { href: demo, tabIndex: -1, ariaHidden: 'true' }, make( 'img', { src: build.image, alt: '', width: 1600, height: 900, loading: 'lazy' } ) ),
+			make( 'a', { href: demo, tabIndex: -1, ariaHidden: 'true' }, make( 'img', { src: build.image, alt: '', width: 1600, height: 900, loading: 'lazy', onerror() { this.closest( 'li' ).classList.add( 'no-image' ); this.parentNode.remove(); } } ) ),
 			make( 'div', {},
 				make( 'h2', { textContent: build.name } ),
 				make( 'p', { textContent: `${ build.type }, ${ day.format( new Date( build.date ) ) }` } ),
