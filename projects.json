@@ -1,0 +1,12 @@
+[
+  {
+    "number": 1,
+    "date": "2026-12-30",
+    "name": "Clinic Availability Block",
+    "folder": "clinic-availability-block",
+    "type": "WordPress Block",
+    "summary": "Open clinic appointment times worked out from office hours, breaks, closures and bookings, and kept fresh on cached pages.",
+    "stack": ["WordPress", "PHP", "JavaScript", "REST API", "Accessibility"],
+    "ai": false
+  }
+]

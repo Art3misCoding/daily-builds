@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Daily Builds | Brett Warnebold</title>
+<meta name="description" content="A small, working web project every day by Brett Warnebold: WordPress blocks, front-end components and AI tools.">
+<style>
+:root { --page: #080808; --text: #f2e9f0; --muted: #cdbfcb; --line: #3a2440; --pink: #ff3cac; --amber: #ffb000; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--page); color: var(--text); font: 1.05rem/1.6 Inter, system-ui, sans-serif; }
+main { max-width: 68rem; margin: 0 auto; padding: clamp(2rem, 7vw, 5rem) 1.25rem; }
+h1 { margin: 0; font-size: clamp(2.4rem, 8vw, 4.5rem); line-height: 1; letter-spacing: -.03em; color: var(--pink); }
+main > p { max-width: 36rem; color: var(--muted); }
+a { color: var(--amber); }
+a:focus-visible { outline: 3px solid #ffe45c; outline-offset: 3px; }
+ol { margin: 3rem 0 0; padding: 0; list-style: none; }
+li { display: grid; gap: .5rem 2.5rem; padding: 2rem 0; border-top: 1px solid var(--line); }
+img { display: block; width: 100%; height: auto; border-radius: 8px; }
+h2 { margin: 0; font-size: 1.5rem; line-height: 1.25; }
+li p { margin: .5rem 0; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; }
+@media (min-width: 48rem) { li { grid-template-columns: 5fr 7fr; align-items: center; } }
+</style>
+</head>
+<body>
+<main>
+<h1>Daily Builds</h1>
+<p>A small, working web project every day, from WordPress blocks to AI tools. By <a href="https://brettwarnebold.com">Brett Warnebold</a>.</p>
+<ol id="builds"></ol>
+<noscript><p>See the full list on <a href="https://github.com/Art3misCoding/daily-builds">GitHub</a>.</p></noscript>
+</main>
+<script>
+fetch( 'projects.json' ).then( ( r ) => r.json() ).then( ( builds ) => {
+	const make = ( tag, props, ...children ) => { const node = Object.assign( document.createElement( tag ), props ); node.append( ...children ); return node; };
+	const day = new Intl.DateTimeFormat( 'en-US', { dateStyle: 'long', timeZone: 'UTC' } );
+	builds.sort( ( a, b ) => b.number - a.number ).forEach( ( build ) => {
+		const code = `https://github.com/Art3misCoding/daily-builds/tree/main/${ build.folder }`;
+		const demo = build.demo === false ? code : `${ build.folder }/demo/`;
+		const links = make( 'p', { className: 'links' } );
+		if ( build.demo !== false ) links.append( make( 'a', { href: demo, textContent: 'View demo', ariaLabel: `View demo of ${ build.name }` } ) );
+		links.append( make( 'a', { href: code, textContent: 'View code', ariaLabel: `View code for ${ build.name }` } ) );
+		document.getElementById( 'builds' ).append( make( 'li', {},
+			make( 'a', { href: demo, tabIndex: -1, ariaHidden: 'true' }, make( 'img', { src: `${ build.folder }/screenshot.webp`, alt: '', width: 1600, height: 900, loading: 'lazy' } ) ),
+			make( 'div', {},
+				make( 'h2', { textContent: build.name } ),
+				make( 'p', { textContent: `${ build.type }, ${ day.format( new Date( build.date ) ) }` } ),
+				make( 'p', { textContent: build.summary } ),
+				links )
+		) );
+	} );
+} );
+</script>
+</body>
+</html>

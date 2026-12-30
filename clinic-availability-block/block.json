@@ -1,0 +1,29 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "brettwarnebold/clinic-availability",
+  "title": "Clinic Availability",
+  "category": "widgets",
+  "icon": "calendar-alt",
+  "description": "Open appointment times for the days ahead.",
+  "keywords": ["appointments", "booking", "clinic", "schedule"],
+  "textdomain": "clinic-availability-block",
+  "supports": { "html": false, "align": ["wide", "full"] },
+  "attributes": {
+    "heading": { "type": "string", "default": "Available appointments" },
+    "bookingUrl": { "type": "string", "default": "" },
+    "opens": { "type": "string", "default": "09:00" },
+    "closes": { "type": "string", "default": "17:00" },
+    "breakStart": { "type": "string", "default": "12:00" },
+    "breakEnd": { "type": "string", "default": "13:00" },
+    "slotMinutes": { "type": "integer", "default": 30 },
+    "capacity": { "type": "integer", "default": 1 },
+    "noticeHours": { "type": "integer", "default": 2 },
+    "daysAhead": { "type": "integer", "default": 7 },
+    "openWeekdays": { "type": "array", "items": { "type": "integer" }, "default": [1, 2, 3, 4, 5] },
+    "closedDates": { "type": "string", "default": "" }
+  },
+  "editorScript": "clinic-availability-editor",
+  "viewScript": "clinic-availability-view",
+  "style": "clinic-availability-style"
+}

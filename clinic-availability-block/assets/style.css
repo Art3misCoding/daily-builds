@@ -1,0 +1,47 @@
+.clinic-availability {
+	--ca-ink: #14343b;
+	--ca-muted: #55696d;
+	--ca-line: #c9d8d8;
+	--ca-fill: #e4f2ef;
+	--ca-accent: #0b6e69;
+	container-type: inline-size;
+	color: var(--ca-ink);
+	background: #fff;
+	padding: clamp(1.25rem, 4vw, 2.5rem);
+	border: 1px solid var(--ca-line);
+	border-radius: 12px;
+	font-variant-numeric: tabular-nums;
+}
+.clinic-availability *,
+.clinic-availability *::before { box-sizing: border-box; }
+.clinic-availability [hidden] { display: none !important; }
+.clinic-availability__title { margin: 0; font-size: clamp(1.4rem, 3vw, 1.9rem); line-height: 1.2; }
+.clinic-availability__next { margin: .4rem 0 1.25rem; color: var(--ca-muted); }
+
+.clinic-availability__filters { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 1.25rem; padding: 0; border: 0; }
+.clinic-availability__filters label { position: relative; cursor: pointer; }
+.clinic-availability__filters input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.clinic-availability__filters span { display: grid; place-items: center; min-height: 44px; padding: .25rem .9rem; border: 1px solid var(--ca-line); border-radius: 6px; }
+.clinic-availability__filters input:checked + span { background: var(--ca-ink); border-color: var(--ca-ink); color: #fff; }
+
+.clinic-availability__days { display: grid; gap: 1.25rem; margin: 0; padding: 0; list-style: none; }
+.clinic-availability__day { min-width: 0; margin: 0; padding-top: .85rem; border-top: 2px solid var(--ca-ink); }
+.clinic-availability__day h3 { display: flex; flex-wrap: wrap; gap: 0 .5rem; margin: 0 0 .75rem; font-size: 1rem; line-height: 1.35; }
+.clinic-availability__day time { font-weight: 400; color: var(--ca-muted); }
+.clinic-availability__note { margin: 0; color: var(--ca-muted); }
+
+.clinic-availability__slots { display: grid; grid-template-columns: repeat(auto-fill, minmax(5.6rem, 1fr)); gap: .5rem; margin: 0; padding: 0; list-style: none; }
+.clinic-availability__slots li { margin: 0; }
+.clinic-availability__slot { display: grid; place-items: center; min-height: 44px; padding: .25rem; border-radius: 6px; background: var(--ca-fill); color: var(--ca-accent); font-weight: 600; font-size: .95rem; line-height: 1.2; text-decoration: none; }
+a.clinic-availability__slot:hover { background: var(--ca-accent); color: #fff; }
+.clinic-availability__slot.is-next { background: var(--ca-accent); color: #fff; }
+.clinic-availability__slot.is-full { background: none; color: var(--ca-muted); font-weight: 400; }
+.clinic-availability a:focus-visible,
+.clinic-availability__filters input:focus-visible + span { outline: 3px solid #d9822b; outline-offset: 2px; }
+.clinic-availability .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+@container (min-width: 760px) {
+	.clinic-availability__days { grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 1rem; }
+	.clinic-availability__day h3 { display: grid; }
+	.clinic-availability__slots { grid-template-columns: 1fr; }
+}
