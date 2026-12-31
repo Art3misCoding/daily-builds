@@ -7,6 +7,7 @@ A small, working web project every day: WordPress blocks and plugins, front-end 
 | # | Date | Project | Type | What It Does |
 | --- | --- | --- | --- | --- |
 | 1 | Dec 30, 2026 | [Clinic Availability Block](clinic-availability-block) | WordPress Block | Open clinic appointment times worked out from office hours, breaks, closures and bookings, and kept fresh on cached pages. |
+| 2 | Dec 31, 2026 | [Clinic FAQ Assistant](clinic-faq-assistant) | AI Tool | Answers patient questions using only the answers a clinic has approved, and says so when it doesn't have one. |
 
 ## How The Repo Works
 

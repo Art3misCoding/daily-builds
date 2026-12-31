@@ -1,0 +1,34 @@
+{
+  "threshold": 0.55,
+  "suggestAt": 0.2,
+  "stopWords": ["a", "am", "an", "and", "any", "are", "at", "be", "can", "could", "did", "do", "does", "for", "from", "get", "have", "has", "how", "i", "if", "im", "in", "is", "it", "me", "my", "need", "of", "on", "or", "our", "please", "should", "take", "tell", "that", "the", "there", "to", "us", "want", "we", "what", "whats", "when", "where", "which", "who", "will", "with", "would", "you", "your"],
+  "synonyms": {
+    "insurance": ["insur", "coverage", "cover"],
+    "hour": ["open", "close", "clos"],
+    "cancel": ["cancell", "reschedule", "reschedul"],
+    "pay": ["bill", "payment", "invoice"],
+    "visit": ["appointment", "appt", "session"],
+    "child": ["children", "kid", "pediatric", "teen", "teenager"],
+    "telehealth": ["video", "virtual"],
+    "wear": ["clothe", "cloth", "outfit"],
+    "referral": ["refer", "referr"]
+  },
+  "screens": [
+    {
+      "kind": "crisis",
+      "patterns": ["suicid", "\\bkill(ing)? myself\\b", "\\bend my life\\b", "\\b(want to|going to|thinking (of|about)) (hurt|harm)(ing)? myself\\b"]
+    },
+    {
+      "kind": "emergency",
+      "patterns": ["\\bchest (pain|tightness)\\b", "\\b(can't|cant|cannot|can not|trouble|difficulty|hard to) (breathe|breathing)\\b", "\\bshort(ness)? of breath\\b", "\\bhaving a (stroke|heart attack|seizure)\\b", "\\bface (is )?(drooping|numb)\\b", "\\b(passed|passing) out\\b", "\\bbleeding (a lot|heavily|badly)\\b", "\\bwon't stop bleeding\\b", "\\b(can't|cant|cannot|lost|losing) control (of )?my (bladder|bowels?)\\b"]
+    },
+    {
+      "kind": "private",
+      "patterns": ["[^\\s@]+@[^\\s@]+\\.[a-z]{2,}", "(^|\\D)\\(?\\d{3}\\)?[\\s.-]?\\d{3}[\\s.-]?\\d{4}(\\D|$)", "\\b\\d{3}-\\d{2}-\\d{4}\\b", "\\b\\d{1,2}[/-]\\d{1,2}[/-](19\\d{2}|20[01]\\d)\\b", "\\b(dob|date of birth|born on|mrn|member id|policy number|record number)\\b.*\\d", "\\bmy (full )?name is\\b"]
+    },
+    {
+      "kind": "advice",
+      "patterns": ["\\b(what|which|how much|how many)\\b.*\\b(dose|dosage|mg|pills?|ibuprofen|medication|medicine)\\b", "\\b(stop|start|keep|skip) taking\\b", "\\bdo i have (a|an) .*(tear|torn|fracture|sprain|strain|infection|clot|hernia)", "\\bdo i need (surgery|an mri|an x-?ray)\\b", "\\bis it (safe|ok|okay|normal)\\b.*\\b(my|me|i)\\b", "\\bmy .*\\b(hurts?|swollen|swelling|numb|tingling|getting worse)\\b", "\\bwhat('s| is) wrong with\\b"]
+    }
+  ]
+}

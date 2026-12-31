@@ -1,0 +1,28 @@
+.clinic-faq { --ink: #1c2048; --soft: #565b82; --line: #c9cde6; --field: #868bb0; --accent: #2b3fc4; --tint: #eef0fc; box-sizing: border-box; padding: clamp(1.25rem, 4vw, 2.25rem); border-radius: 16px; background: #fff; color: var(--ink); line-height: 1.5; }
+.clinic-faq *, .clinic-faq *::before { box-sizing: border-box; }
+.clinic-faq [hidden] { display: none; }
+.clinic-faq__title { margin: 0 0 1.25rem; font-size: clamp(1.6rem, 4vw, 2.1rem); line-height: 1.15; letter-spacing: -.02em; text-wrap: balance; }
+.clinic-faq__form label { display: block; margin: 0 0 .4rem; font-weight: 600; }
+.clinic-faq__row { display: flex; gap: .6rem; }
+.clinic-faq input { flex: 1; min-width: 0; min-height: 3rem; padding: .6rem .9rem; border: 1px solid var(--field); border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+.clinic-faq button { min-height: 3rem; padding: .6rem 1.4rem; border: 1px solid var(--accent); border-radius: 10px; background: var(--accent); color: #fff; font: inherit; font-weight: 600; cursor: pointer; transition: background .15s, color .15s; }
+.clinic-faq button:hover { background: var(--ink); border-color: var(--ink); color: #fff; }
+.clinic-faq :is(a, button, input, summary):focus-visible { outline: 3px solid #f0a500; outline-offset: 2px; }
+.clinic-faq a { color: var(--accent); font-weight: 600; }
+.clinic-faq__hint { margin: .5rem 0 0; color: var(--soft); font-size: .92rem; }
+.clinic-faq__reply { transition: opacity .15s; }
+.clinic-faq__reply[aria-busy] { opacity: .5; }
+.clinic-faq__card { margin: 1.5rem 0 0; padding: 1.25rem 1.4rem; border-radius: 12px; background: var(--tint); }
+.clinic-faq__card h3 { margin: 0 0 .4rem; font-size: 1.15rem; line-height: 1.3; }
+.clinic-faq__card p { margin: .6rem 0 0; }
+.clinic-faq__card .clinic-faq__text { margin: 0; white-space: pre-line; }
+.clinic-faq__note { color: var(--soft); font-size: .92rem; }
+.clinic-faq__card:is(.is-unknown, .is-advice, .is-private, .is-error) { background: #fdf3dc; }
+.clinic-faq__card:is(.is-emergency, .is-crisis) { background: #a11520; color: #fff; }
+.clinic-faq__suggestions { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: .5rem; }
+.clinic-faq__suggestions button { min-height: 2.75rem; padding: .4rem 1rem; background: #fff; color: var(--accent); text-align: left; }
+.clinic-faq__all { margin-top: 1.5rem; padding-top: 1.1rem; border-top: 1px solid var(--line); }
+.clinic-faq__all summary { padding: .3rem 0; font-weight: 600; cursor: pointer; }
+.clinic-faq__all dt { margin-top: 1rem; font-weight: 600; }
+.clinic-faq__all dd { margin: .15rem 0 0; color: var(--soft); }
+@media (prefers-reduced-motion: reduce) { .clinic-faq * { transition: none; } }

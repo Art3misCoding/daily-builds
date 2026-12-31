@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clinic FAQ Assistant Demo | Brett Warnebold</title>
+<meta name="description" content="A WordPress assistant that answers patient questions using only a clinic's approved answers, and says so when it doesn't have one.">
+<link rel="stylesheet" href="../assets/style.css">
+<style>
+body { margin: 0; background: #dfe3f7; color: #1c2048; font: 1rem/1.5 system-ui, sans-serif; }
+main { max-width: 74rem; margin: 0 auto; padding: clamp(1rem, 4vw, 3rem); }
+a { color: #2b3fc4; }
+a:focus-visible, .try button:focus-visible { outline: 3px solid #1c2048; outline-offset: 2px; }
+.mode { margin: 0 0 1.5rem; }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+.try { margin: 0 0 1.75rem; }
+.try h2, .trace h2 { margin: 0 0 .75rem; font-size: 1.15rem; }
+.try div { display: flex; flex-wrap: wrap; gap: .5rem; }
+.try button { min-height: 2.75rem; padding: .45rem 1rem; border: 1px solid #868bb0; border-radius: 10px; background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.try button:hover { background: #fff; }
+.trace ol { margin: 0; padding: 0; list-style: none; }
+.trace li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .7rem 0; border-top: 1px solid #aeb4d8; }
+.trace li > strong { text-align: right; }
+.trace li > span:last-child:not(:first-child) { grid-column: 1 / -1; color: #474c74; }
+.trace li.is-skipped { color: #5a5f86; }
+.about { max-width: 44rem; margin-top: 2.5rem; }
+@media (min-width: 60rem) { .demo { grid-template-columns: 7fr 5fr; gap: 3.5rem; align-items: start; } }
+</style>
+</head>
+<body>
+<main>
+<p class="mode"><strong>Demo mode.</strong> The clinic and its answers are made up, no AI model is connected, and your questions stay in this browser.</p>
+<div class="demo">
+<section class="clinic-faq" aria-labelledby="clinic-title" data-contact="#about">
+<h1 class="clinic-faq__title" id="clinic-title">Ask Cedar Row Physical Therapy</h1>
+<form class="clinic-faq__form" hidden>
+<label for="question">Your question</label>
+<div class="clinic-faq__row">
+<input id="question" name="question" type="text" minlength="2" maxlength="300" required autocomplete="off" aria-describedby="hint">
+<button type="submit">Ask</button>
+</div>
+<p class="clinic-faq__hint" id="hint">Please leave out names, birth dates and health details.</p>
+</form>
+<div class="clinic-faq__reply" role="status"></div>
+<details class="clinic-faq__all">
+<summary>See every question we can answer</summary>
+<dl id="all"></dl>
+</details>
+</section>
+<div>
+<section class="try" aria-labelledby="try-title">
+<h2 id="try-title">Try one of these</h2>
+<div id="examples"></div>
+</section>
+<section class="trace" aria-labelledby="trace-title">
+<h2 id="trace-title">How it decided</h2>
+<ol id="trace"><li><span>Ask a question to see each check.</span></li></ol>
+</section>
+</div>
+</div>
+<div class="about" id="about">
+<p>One answer in the sample set, about masks, is past its yearly review, so the assistant holds it back. In WordPress, the contact link goes to the clinic's own contact page.</p>
+<p><a href="https://github.com/Art3misCoding/daily-builds/tree/main/clinic-faq-assistant">Read how it works and see the code</a></p>
+</div>
+</main>
+<script src="../assets/view.js" defer></script>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

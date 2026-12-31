@@ -9,5 +9,16 @@
     "stack": ["WordPress", "PHP", "JavaScript", "REST API", "Accessibility"],
     "image": "https://brettwarnebold.com/wp-content/uploads/2026/12/Clinic-Availability-Block-Lab-Project-By-Brett-Warnebold.webp",
     "ai": false
+  },
+  {
+    "number": 2,
+    "date": "2026-12-31",
+    "name": "Clinic FAQ Assistant",
+    "folder": "clinic-faq-assistant",
+    "type": "AI Tool",
+    "summary": "Answers patient questions using only the answers a clinic has approved, and says so when it doesn't have one.",
+    "stack": ["WordPress", "PHP", "JavaScript", "AI", "REST API"],
+    "image": "https://brettwarnebold.com/wp-content/uploads/2026/12/Clinic-FAQ-Assistant-Lab-Project-By-Brett-Warnebold.webp",
+    "ai": true
   }
 ]
