@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brand Contrast Checker Demo | Brett Warnebold</title>
+<meta name="description" content="Paste your brand colors to check every pair for readable contrast and get the closest shade that passes.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<header>
+<h1>Brand Contrast Checker</h1>
+<p>Paste your brand colors to see which pairs are easy to read. When a pair isn't, you get the closest shade that is.</p>
+</header>
+<noscript><p>This demo needs JavaScript. The same checks also run from the command line.</p></noscript>
+<div class="tool" id="tool" hidden>
+<section class="palette" aria-labelledby="palette-title">
+<h2 id="palette-title"><label for="source">Brand colors</label></h2>
+<textarea id="source" rows="9" spellcheck="false" autocapitalize="off" autocomplete="off" aria-describedby="source-hint"></textarea>
+<p class="hint" id="source-hint">CSS, Sass or one color per line, up to 12. Use hex, rgb or hsl. The sample brand is made up, and colors stay in this browser.</p>
+<ul class="skipped" id="skipped" hidden></ul>
+<button type="button" id="undo" hidden>Undo last change</button>
+<fieldset>
+<legend>Check for</legend>
+<label><input type="radio" name="use" value="body" checked> <span>Body text <small>4.5 or more, AA</small></span></label>
+<label><input type="radio" name="use" value="large"> <span>Large text and icons <small>3 or more, AA</small></span></label>
+<label><input type="radio" name="use" value="enhanced"> <span>Body text, strict <small>7 or more, AAA</small></span></label>
+</fieldset>
+</section>
+<section class="results" aria-labelledby="summary">
+<h2 id="summary" role="status"></h2>
+<div class="scroll" id="scroll">
+<table role="grid" id="grid" aria-labelledby="summary" aria-describedby="grid-hint"></table>
+</div>
+<p class="hint" id="grid-hint">Rows are the text color and columns are the background. Choose a pair to see it larger. Arrow keys work too.</p>
+<div class="actions" id="actions">
+<button type="button" data-copy="css">Copy CSS</button>
+<button type="button" data-copy="report">Copy report</button>
+<button type="button" data-copy="link">Copy link</button>
+<span id="copied" role="status"></span>
+</div>
+</section>
+<section class="detail" id="detail" aria-labelledby="pair"></section>
+</div>
+<footer><a href="https://github.com/Art3misCoding/daily-builds/tree/main/brand-contrast-checker">Read how it works and see the code</a></footer>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

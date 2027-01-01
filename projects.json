@@ -20,5 +20,16 @@
     "stack": ["WordPress", "PHP", "JavaScript", "AI", "REST API"],
     "image": "https://brettwarnebold.com/wp-content/uploads/2026/12/Clinic-FAQ-Assistant-Lab-Project-By-Brett-Warnebold.webp",
     "ai": true
+  },
+  {
+    "number": 3,
+    "date": "2027-01-01",
+    "name": "Brand Contrast Checker",
+    "folder": "brand-contrast-checker",
+    "type": "Front End",
+    "summary": "Checks every pair of brand colors for readable contrast and suggests the closest shade that passes.",
+    "stack": ["JavaScript", "CSS", "Accessibility", "Node.js", "Design Systems"],
+    "image": "https://brettwarnebold.com/wp-content/uploads/2027/01/Brand-Contrast-Checker-Lab-Project-By-Brett-Warnebold.webp",
+    "ai": false
   }
 ]
